@@ -24,3 +24,40 @@ variable "aks_cluster" {
   }))
 
 }
+variable "acr" {
+  type = map(object({
+    acr_name      = string
+    rg_name       = string
+    location      = string
+    sku           = string
+    admin_enabled = bool
+  }))
+
+}
+
+variable "sqlserver" {
+  type = map(object({
+    server_name         = string
+    location            = string
+    rg_name             = string
+    admin_login         = string
+    admin_password      = string
+    version             = string
+    minimum_tls_version = string
+  }))
+
+}
+
+variable "ms_db" {
+  type = map(object({
+    db_name      = string
+    collation    = string
+    license_type = string
+    max_size_gb  = number
+    sku_name     = string
+    enclave_type = string
+    server_name  = string
+    rg_name      = string
+  }))
+
+}
